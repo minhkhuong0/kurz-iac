@@ -1,12 +1,12 @@
 resource "azurerm_resource_group" "kurz" {
   name     = "kurz"
-  location = "West Europe"
+  location = "Germany West Central"
 }
 
 resource "azurerm_container_app_environment" "kurz" {
-  name                       = "kurz"
-  location                   = azurerm_resource_group.kurz.location
-  resource_group_name        = azurerm_resource_group.kurz.name
+  name                = "kurz"
+  location            = azurerm_resource_group.kurz.location
+  resource_group_name = azurerm_resource_group.kurz.name
 }
 
 
