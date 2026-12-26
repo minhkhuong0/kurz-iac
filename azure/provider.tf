@@ -1,0 +1,15 @@
+terraform {
+  backend "http" {
+  }
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~>5.16.0"
+    }
+  }
+  required_version = "~>1.13.10"
+}
+
+provider "azurerm" {
+  features {}
+}
