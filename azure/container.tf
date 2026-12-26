@@ -1,0 +1,28 @@
+resource "azurerm_resource_group" "kurz" {
+  name     = "kurz"
+  location = "West Europe"
+}
+
+resource "azurerm_container_app_environment" "kurz" {
+  name                       = "kurz"
+  location                   = azurerm_resource_group.kurz.location
+  resource_group_name        = azurerm_resource_group.kurz.name
+}
+
+
+resource "azurerm_container_app" "kurz" {
+  name                         = "kurz"
+  container_app_environment_id = azurerm_container_app_environment.kurz.id
+  resource_group_name          = azurerm_resource_group.kurz.name
+  revision_mode                = "Single"
+
+  template {
+    container {
+      name   = "kurz"
+      image  = "forge.nhmk.de/khuong/kurz:76c289d76492cb2369434ee435e7725e2fd8c50f"
+      cpu    = 0.25
+      memory = "0.5Gi"
+    }
+  }
+}
+
