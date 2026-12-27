@@ -3,5 +3,6 @@ include:
     inputs:
       opentofu_version: 1.13.11
       root_dir: azure/
+      plan_artifacts_access: maintainer
 
 stages: [validate, test, build, deploy, cleanup]
