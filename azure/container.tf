@@ -4,7 +4,7 @@ resource "azurerm_resource_group" "kurz" {
 }
 
 resource "azurerm_container_app_environment" "kurz" {
-  name                = "kurz"
+  name                = "kurz-env"
   location            = azurerm_resource_group.kurz.location
   resource_group_name = azurerm_resource_group.kurz.name
 }
