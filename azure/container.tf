@@ -1,6 +1,6 @@
 resource "azurerm_resource_group" "kurz" {
   name     = "kurz"
-  location = "Germany West Central"
+  location = "Sweden Central"
 }
 
 resource "azurerm_container_app_environment" "kurz" {
