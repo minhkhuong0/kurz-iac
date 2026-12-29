@@ -24,7 +24,7 @@ resource "azurerm_subnet" "kurz" {
   }
 }
 resource "azurerm_private_dns_zone" "kurz" {
-  name                = "kurz.azure"
+  name                = "kurz.postgres.database.azure.com"
   resource_group_name = azurerm_resource_group.kurz.name
 }
 
