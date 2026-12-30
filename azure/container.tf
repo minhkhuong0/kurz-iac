@@ -1,6 +1,9 @@
+variable "location" {
+  type = string
+}
 resource "azurerm_resource_group" "kurz" {
   name     = "kurz"
-  location = "Sweden Central"
+  location = var.location
 }
 
 resource "azurerm_container_app_environment" "kurz" {
