@@ -1,6 +1,7 @@
 variable "location" {
   type = string
 }
+
 resource "azurerm_resource_group" "kurz" {
   name     = "kurz"
   location = var.location
@@ -10,6 +11,11 @@ resource "azurerm_container_app_environment" "kurz" {
   name                = "kurz-env"
   location            = azurerm_resource_group.kurz.location
   resource_group_name = azurerm_resource_group.kurz.name
+  lifecycle {
+    ignore_changes = [
+      workload_profile,
+    ]
+  }
 }
 
 
