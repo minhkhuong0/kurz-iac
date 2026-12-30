@@ -33,5 +33,10 @@ resource "azurerm_container_app" "kurz" {
       memory = "0.5Gi"
     }
   }
+  lifecycle {
+    ignore_changes = [
+      workload_profile_name,
+    ]
+  }
 }
 
