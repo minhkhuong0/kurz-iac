@@ -32,5 +32,8 @@ resource "azurerm_postgresql_flexible_server_database" "kurz" {
 
   lifecycle {
     prevent_destroy = true
+    ignore_changes = [
+      workload_profile_name,
+    ]
   }
 }
