@@ -29,8 +29,4 @@ resource "azurerm_postgresql_flexible_server" "kurz" {
 resource "azurerm_postgresql_flexible_server_database" "kurz" {
   name      = "kurz"
   server_id = azurerm_postgresql_flexible_server.kurz.id
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
