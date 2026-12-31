@@ -31,8 +31,15 @@ resource "azurerm_container_app" "kurz" {
       image  = "forge.nhmk.de/khuong/kurz:76c289d76492cb2369434ee435e7725e2fd8c50f"
       cpu    = 0.25
       memory = "0.5Gi"
+      env {
+        name  = "POSTGRESQL_URL"
+        value = "postgres://kurz:${var.pg_password}"
+      }
     }
   }
+
+  depends_on = [azurerm_postgresql_flexible_server.kurz]
+
   lifecycle {
     ignore_changes = [
       workload_profile_name,
