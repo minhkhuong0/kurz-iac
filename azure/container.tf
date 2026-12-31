@@ -33,7 +33,7 @@ resource "azurerm_container_app" "kurz" {
       memory = "0.5Gi"
       env {
         name  = "POSTGRESQL_URL"
-        value = "postgres://kurz:${var.pg_password}"
+        value = "postgres://kurz:${var.pg_password}@kurz.postgres.database.azure.com/kurz"
       }
     }
   }
