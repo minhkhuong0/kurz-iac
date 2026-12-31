@@ -7,7 +7,7 @@ resource "azurerm_postgresql_flexible_server" "kurz" {
   resource_group_name           = azurerm_resource_group.kurz.name
   location                      = azurerm_resource_group.kurz.location
   version                       = "18"
-  delegated_subnet_id           = azurerm_subnet.kurz.id
+  delegated_subnet_id           = azurerm_subnet.kurz-db.id
   private_dns_zone_id           = azurerm_private_dns_zone.kurz.id
   public_network_access_enabled = false
   administrator_login           = "kurz"

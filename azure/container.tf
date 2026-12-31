@@ -8,16 +8,16 @@ resource "azurerm_resource_group" "kurz" {
 }
 
 resource "azurerm_container_app_environment" "kurz" {
-  name                = "kurz-env"
-  location            = azurerm_resource_group.kurz.location
-  resource_group_name = azurerm_resource_group.kurz.name
+  name                     = "kurz-env"
+  location                 = azurerm_resource_group.kurz.location
+  resource_group_name      = azurerm_resource_group.kurz.name
+  infrastructure_subnet_id = azurerm_subnet.kurz-app.id
   lifecycle {
     ignore_changes = [
       workload_profile,
     ]
   }
 }
-
 
 resource "azurerm_container_app" "kurz" {
   name                         = "kurz"
@@ -33,7 +33,7 @@ resource "azurerm_container_app" "kurz" {
       memory = "0.5Gi"
       env {
         name  = "POSTGRESQL_URL"
-        value = "postgres://kurz:${var.pg_password}@kurz.postgres.database.azure.com/kurz"
+        value = "postgres://kurz:${var.pg_password}@${azurerm_postgresql_flexible_server.kurz.fqdn}/kurz"
       }
     }
   }
