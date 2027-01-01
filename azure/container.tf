@@ -41,6 +41,7 @@ resource "azurerm_container_app" "kurz" {
     external_enabled = true
     target_port      = 4392
     traffic_weight {
+      latest_revision = true
       percentage = 100
     }
   }
