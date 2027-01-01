@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "~>5.16.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~>5.30.0"
+    }
   }
   required_version = "~>1.13.10"
 }
@@ -16,4 +20,12 @@ provider "azurerm" {
       prevent_deletion_if_contains_resources = false
     }
   }
+}
+
+variable "cloudflare_api_token" {
+  type = string
+}
+
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
 }
