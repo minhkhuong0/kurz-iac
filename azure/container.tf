@@ -42,7 +42,7 @@ resource "azurerm_container_app" "kurz" {
     target_port      = 4392
     traffic_weight {
       latest_revision = true
-      percentage = 100
+      percentage      = 100
     }
   }
 
@@ -53,8 +53,4 @@ resource "azurerm_container_app" "kurz" {
       workload_profile_name,
     ]
   }
-}
-
-output "fqdn" {
-  value = azurerm_container_app.kurz.ingress[0].fqdn
 }
