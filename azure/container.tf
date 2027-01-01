@@ -54,3 +54,8 @@ resource "azurerm_container_app" "kurz" {
     ]
   }
 }
+
+resource "azurerm_container_app_custom_domain" "cloudflare" {
+  name             = var.url
+  container_app_id = azurerm_container_app.kurz.id
+}

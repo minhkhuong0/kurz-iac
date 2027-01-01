@@ -1,5 +1,6 @@
 variable "pg_password" {
-  type = string
+  type      = string
+  sensitive = true
 }
 
 resource "azurerm_postgresql_flexible_server" "kurz" {
