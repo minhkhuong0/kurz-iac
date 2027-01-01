@@ -37,6 +37,13 @@ resource "azurerm_container_app" "kurz" {
       }
     }
   }
+  ingress {
+    external_enabled = true
+    target_port      = 4392
+    traffic_weight {
+      percentage = 100
+    }
+  }
 
   depends_on = [azurerm_postgresql_flexible_server.kurz]
 
@@ -47,3 +54,6 @@ resource "azurerm_container_app" "kurz" {
   }
 }
 
+output "fqdn" {
+  value = azurerm_container_app.kurz.ingress[0].fqdn
+}
