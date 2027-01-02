@@ -63,3 +63,10 @@ resource "azurerm_container_app_custom_domain" "cloudflare" {
     cloudflare_dns_record.asuid,
   ]
 }
+
+resource "azurerm_container_app_environment_managed_certificate" "cloudflare" {
+  name                         = "kurz-cert"
+  container_app_environment_id = azurerm_container_app_environment.kurz.id
+  subject_name                 = var.url
+  domain_control_validation    = "CNAME"
+}
