@@ -56,10 +56,17 @@ resource "azurerm_container_app" "kurz" {
 }
 
 resource "azurerm_container_app_custom_domain" "cloudflare" {
-  name                                     = var.url
-  container_app_id                         = azurerm_container_app.kurz.id
-  container_app_environment_certificate_id = azurerm_container_app_environment_managed_certificate.cloudflare.id
-  certificate_binding_type                 = "SniEnabled"
+  name             = var.url
+  container_app_id = azurerm_container_app.kurz.id
+  depends_on = [
+    azurerm_container_app_environment_managed_certificate.cloudflare,
+  ]
+  lifecycle {
+    ignore_changes = [
+      container_app_environment_certificate_id,
+      certificate_binding_type,
+    ]
+  }
 }
 
 resource "azurerm_container_app_environment_managed_certificate" "cloudflare" {
